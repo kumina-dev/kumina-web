@@ -17,7 +17,7 @@ export function Header({ lang, dict }: HeaderProps) {
           className={styles.logo}
           aria-label={dict.header.homeLabel}
         >
-          Kumina
+          Ville Syrjälä
         </Link>
         <LanguageSwitcher current={lang} label={dict.languageSwitcher.label} />
       </div>

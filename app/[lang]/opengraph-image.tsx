@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Kumina";
+export const alt = "Ville Syrjälä";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -31,19 +32,8 @@ export default async function OpengraphImage({
           color: "#E6E8EC",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <svg width="72" height="72" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="14" fill="#161B24" />
-            <path
-              d="M22 16v32M43 16 24 33M29 29l15 19"
-              fill="none"
-              stroke="#E0A458"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <div style={{ fontSize: 40, fontWeight: 600 }}>Kumina</div>
+        <div style={{ display: "flex", fontSize: 40, fontWeight: 600 }}>
+          Ville Syrjälä
         </div>
 
         <div
@@ -67,8 +57,8 @@ export default async function OpengraphImage({
             color: "#868B96",
           }}
         >
-          <span>Ville Syrjälä · Tampere</span>
-          <span style={{ color: "#E0A458" }}>kumina.vercel.app</span>
+          <span>Tampere</span>
+          <span style={{ color: "#E0A458" }}>{new URL(siteUrl).host}</span>
         </div>
       </div>
     ),

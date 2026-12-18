@@ -1,22 +1,21 @@
 {
   "meta": {
-    "title": "Kumina — Websites and apps for small businesses",
-    "description": "Ville Syrjälä, Tampere, Finland. Websites, maintenance, and small apps and automations for businesses.",
-    "ogHeadline": "Websites and apps for small businesses",
+    "title": "Ville Syrjälä — software and websites, Tampere",
+    "description": "Ville Syrjälä, Tampere, Finland. I build my own software and websites, and I'm looking for IT support or development work alongside my studies.",
+    "ogHeadline": "I build my own software and websites",
     "ogLocale": "en_US"
   },
   "header": {
-    "homeLabel": "Kumina, home"
+    "homeLabel": "Ville Syrjälä, home"
   },
   "languageSwitcher": {
     "label": "Language"
   },
   "hero": {
-    "eyebrow": "Kumina · Tampere, Finland",
+    "eyebrow": "Tampere, Finland",
     "title": "Hi, I'm Ville Syrjälä.",
-    "lead": "I build websites and apps, and I'm starting to build them for businesses too.",
-    "contact": "Get in touch",
-    "services": "Services"
+    "lead": "I build my own software and websites, from my own web browser to a custom Windows shell. I start my IT studies in January and I'm looking for IT support or development work alongside them.",
+    "contact": "Get in touch"
   },
   "featured": {
     "heading": "What I'm building",
@@ -49,9 +48,9 @@
   },
   "contact": {
     "heading": "Get in touch",
-    "text": "Tell me briefly what you need, and I'll get back to you within 1-2 days.",
+    "text": "Send me a message, I'll reply within 1–2 days.",
     "emailLabel": "Email",
-    "emailSubject": "Inquiry from your website",
+    "emailSubject": "Message from villesyrjala.com",
     "githubLabel": "GitHub"
   }
 }

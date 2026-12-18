@@ -16,9 +16,6 @@ export function Hero({ dict }: HeroProps) {
       <p className={styles.lead}>{dict.lead}</p>
       <div className={styles.actions}>
         <ButtonLink href="#yhteys">{dict.contact}</ButtonLink>
-        <ButtonLink href="#palvelut" variant="secondary">
-          {dict.services}
-        </ButtonLink>
       </div>
     </section>
   );

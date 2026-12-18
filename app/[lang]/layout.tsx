@@ -41,7 +41,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `/${lang}`,
-      siteName: "Kumina",
+      siteName: "Ville Syrjälä",
       title: dict.meta.title,
       description: dict.meta.description,
       locale: dict.meta.ogLocale,

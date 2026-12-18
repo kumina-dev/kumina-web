@@ -1,22 +1,21 @@
 {
   "meta": {
-    "title": "Kumina — Verkkosivut ja sovellukset pienyrityksille",
-    "description": "Ville Syrjälä, Tampere. Verkkosivut, ylläpito sekä pienet sovellukset ja automaatiot yrityksille.",
-    "ogHeadline": "Verkkosivut ja sovellukset pienyrityksille",
+    "title": "Ville Syrjälä — ohjelmia ja verkkosivuja, Tampere",
+    "description": "Ville Syrjälä, Tampere. Rakennan omia ohjelmia ja verkkosivuja, ja haen IT-tuen tai kehityksen töitä opintojen rinnalle.",
+    "ogHeadline": "Rakennan omia ohjelmia ja verkkosivuja",
     "ogLocale": "fi_FI"
   },
   "header": {
-    "homeLabel": "Kumina, etusivulle"
+    "homeLabel": "Ville Syrjälä, etusivulle"
   },
   "languageSwitcher": {
     "label": "Kieli"
   },
   "hero": {
-    "eyebrow": "Kumina · Tampere",
+    "eyebrow": "Tampere",
     "title": "Hei, olen Ville Syrjälä.",
-    "lead": "Rakennan verkkosivuja ja sovelluksia, ja olen aloittamassa niiden tekemistä myös yrityksille.",
-    "contact": "Ota yhteyttä",
-    "services": "Palvelut"
+    "lead": "Rakennan omia ohjelmia ja verkkosivuja, omasta selaimesta Windows-shelliin. Aloitan tietojenkäsittelyn opinnot tammikuussa ja haen IT-tuen tai kehityksen töitä opintojen rinnalle.",
+    "contact": "Ota yhteyttä"
   },
   "featured": {
     "heading": "Mitä rakennan",
@@ -49,9 +48,9 @@
   },
   "contact": {
     "heading": "Ota yhteyttä",
-    "text": "Kerro lyhyesti, mitä tarvitset, niin palaan asiaan 1-2 päivän sisällä.",
+    "text": "Laita viestiä, vastaan 1–2 päivän sisällä.",
     "emailLabel": "Sähköposti",
-    "emailSubject": "Yhteydenotto verkkosivuilta",
+    "emailSubject": "Yhteydenotto villesyrjala.com-sivulta",
     "githubLabel": "GitHub"
   }
 }
