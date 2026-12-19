@@ -1,0 +1,12 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      120% 50% at 50% 70%,
+      color-mix(in srgb, #7fb2ff 16%, transparent),
+      transparent 70%
+    ),
+    var(--color-bg);
+}

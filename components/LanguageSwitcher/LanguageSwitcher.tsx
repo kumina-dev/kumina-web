@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { locales, type Locale } from "@/lib/i18n-config";
+import { localizedPath } from "@/lib/routes";
 import styles from "./LanguageSwitcher.module.css";
 
 type LanguageSwitcherProps = {
@@ -13,13 +17,15 @@ const names: Record<Locale, string> = {
 };
 
 export function LanguageSwitcher({ current, label }: LanguageSwitcherProps) {
+  const pathname = usePathname();
+
   return (
     <nav aria-label={label}>
       <ul className={styles.list}>
         {locales.map((locale) => (
           <li key={locale}>
             <Link
-              href={`/${locale}`}
+              href={localizedPath(pathname, locale)}
               hrefLang={locale}
               lang={locale}
               title={names[locale]}

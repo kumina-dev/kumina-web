@@ -20,6 +20,8 @@ const DriveScene = dynamic(() => import("./DriveScene"), { ssr: false });
 export type DriveStop = {
   id: string;
   group: string;
+  /** The side road to the services page branches off at this stop. */
+  fork?: boolean;
 };
 
 export type DriveGroup = {
@@ -71,6 +73,7 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
   const hintRef = useRef<HTMLParagraphElement>(null);
   const [driving, setDriving] = useState(false);
   const [activeGroup, setActiveGroup] = useState(stops[0]?.group);
+  const forkIndex = stops.findIndex((stop) => stop.fork);
 
   const indexFor = useCallback(
     (hash: string) => {
@@ -102,6 +105,8 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
   // Drive mode is on only when the visitor hasn't asked for reduced motion.
   useEffect(() => {
     const query = window.matchMedia(motionQuery);
+    // Coming back from the side road: undo the fade-out of the turn.
+    delete document.documentElement.dataset.turning;
     const apply = () => {
       const on = !query.matches;
       document.documentElement.dataset.motion = on ? "ok" : "reduce";
@@ -210,7 +215,12 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
       >
         <div className={styles.stage}>
           <div className={styles.scene} aria-hidden="true">
-            {driving && <DriveScene stopCount={stops.length} />}
+            {driving && (
+              <DriveScene
+                stopCount={stops.length}
+                forkStop={forkIndex >= 0 ? forkIndex : undefined}
+              />
+            )}
           </div>
 
           {Children.toArray(children).map((child, index) => (

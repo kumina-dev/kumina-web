@@ -19,6 +19,7 @@
       "alku": "Alku",
       "projektit": "Projektit",
       "minusta": "Minusta",
+      "palvelut": "Sivupolku",
       "yhteys": "Yhteys"
     }
   },
@@ -47,8 +48,20 @@
     "heading": "Minusta",
     "skillsHeading": "Työkalut ja kielet"
   },
+  "fork": {
+    "eyebrow": "Risteys",
+    "heading": "Sivupolku: Kumina",
+    "text": "Teen myös verkkosivuja, ylläpitoa ja pieniä sovelluksia yrityksille viikonloppuisin.",
+    "turn": "Käänny sivutielle"
+  },
   "services": {
+    "meta": {
+      "title": "Kumina — verkkosivut ja sovellukset pienyrityksille",
+      "description": "Ville Syrjälä, Tampere. Verkkosivut, ylläpito sekä pienet sovellukset ja automaatiot yrityksille."
+    },
+    "eyebrow": "Sivupolku · Kumina",
     "heading": "Palvelut yrityksille",
+    "lead": "Verkkosivut, ylläpito ja pienet sovellukset pienyrityksille. Teen näitä viikonloppuisin omalla Y-tunnuksella, nimellä Kumina.",
     "items": [
       {
         "title": "Verkkosivut",
@@ -67,7 +80,9 @@
       }
     ],
     "ctaText": "Kerro, mitä tarvitset, niin teen sinulle tarjouksen.",
-    "ctaButton": "Pyydä tarjous"
+    "ctaButton": "Pyydä tarjous",
+    "emailSubject": "Tarjouspyyntö villesyrjala.com-sivulta",
+    "back": "Takaisin päätielle"
   },
   "contact": {
     "eyebrow": "Perillä",

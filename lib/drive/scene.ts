@@ -9,6 +9,8 @@ const COLORS = {
   road: 0x0b0e15,
   amber: 0xf2a93b,
   warm: 0xffd896,
+  blue: 0x7fb2ff,
+  cool: 0xcfe0ff,
 };
 
 /** World units driven between two stops. */
@@ -19,9 +21,25 @@ const DASH_SPACING = 7;
 const HORIZON_DISTANCE = 170;
 /** Looking slightly up keeps the horizon below the text in the middle. */
 const CAMERA_PITCH = 0.14;
+/** Lamps, dashes and grid all repeat every 28 units, so the side road can loop. */
+const LOOP_LENGTH = 28 * 20;
+const SIDE_ROAD_SPEED = 3;
+/** How far the side road bends away from the main road, in radians. */
+const BRANCH_ANGLE = 0.6;
+const TURN_DURATION = 1.2;
+
+export type DriveSceneOptions = {
+  stopCount: number;
+  /** "main" is the scroll-driven drive, "side" the services road that drives itself. */
+  variant?: "main" | "side";
+  /** Index of the stop where the side road branches off the main road. */
+  forkStop?: number;
+};
 
 export type DriveScene = {
   setProgress: (progress: number) => void;
+  /** Animates the turn onto the side road; resolves when it's done. */
+  turn: () => Promise<void>;
   dispose: () => void;
 };
 
@@ -71,9 +89,12 @@ function glowMaterial(options: THREE.MeshBasicMaterialParameters) {
 /** Builds the endless night road and returns controls for it. */
 export function createDriveScene(
   container: HTMLElement,
-  { stopCount }: { stopCount: number },
+  { stopCount, variant = "main", forkStop }: DriveSceneOptions,
 ): DriveScene {
   const small = container.clientWidth < 768;
+  const side = variant === "side";
+  const edgeColor = side ? COLORS.blue : COLORS.amber;
+  const lampColor = side ? COLORS.cool : COLORS.warm;
 
   const renderer = new THREE.WebGLRenderer({
     antialias: !small,
@@ -88,8 +109,12 @@ export function createDriveScene(
 
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 400);
   camera.position.set(0, 1.4, 0);
+  // Yaw first, then pitch: turning never tilts the horizon.
+  camera.rotation.order = "YXZ";
 
-  const roadLength = (stopCount - 1) * SEGMENT + 260;
+  const roadLength = side
+    ? LOOP_LENGTH + 260
+    : (stopCount - 1) * SEGMENT + 260;
   const roadCenterZ = -roadLength / 2 + 20;
 
   // --- Road surface and glowing edges -------------------------------------
@@ -102,11 +127,11 @@ export function createDriveScene(
   scene.add(road);
 
   const edgeGeometry = new THREE.PlaneGeometry(0.07, roadLength);
-  const edgeMaterial = new THREE.MeshBasicMaterial({ color: COLORS.amber });
-  for (const side of [-1, 1]) {
+  const edgeMaterial = new THREE.MeshBasicMaterial({ color: edgeColor });
+  for (const direction of [-1, 1]) {
     const edge = new THREE.Mesh(edgeGeometry, edgeMaterial);
     edge.rotation.x = -Math.PI / 2;
-    edge.position.set(side * ROAD_HALF_WIDTH, 0.01, roadCenterZ);
+    edge.position.set(direction * ROAD_HALF_WIDTH, 0.01, roadCenterZ);
     scene.add(edge);
   }
 
@@ -114,7 +139,7 @@ export function createDriveScene(
   const dashCount = Math.ceil(roadLength / DASH_SPACING);
   const dashes = new THREE.InstancedMesh(
     new THREE.PlaneGeometry(0.1, 2.2),
-    new THREE.MeshBasicMaterial({ color: COLORS.warm }),
+    new THREE.MeshBasicMaterial({ color: lampColor }),
     dashCount,
   );
   const matrix = new THREE.Matrix4();
@@ -131,8 +156,8 @@ export function createDriveScene(
     gridPoints.push(-60, 0, z, 60, 0, z);
   }
   for (let x = ROAD_HALF_WIDTH + 2; x < 60; x += 3) {
-    for (const side of [-1, 1]) {
-      gridPoints.push(side * x, 0, 20, side * x, 0, -roadLength);
+    for (const direction of [-1, 1]) {
+      gridPoints.push(direction * x, 0, 20, direction * x, 0, -roadLength);
     }
   }
   const gridGeometry = new THREE.BufferGeometry();
@@ -143,7 +168,7 @@ export function createDriveScene(
   const grid = new THREE.LineSegments(
     gridGeometry,
     new THREE.LineBasicMaterial({
-      color: COLORS.amber,
+      color: edgeColor,
       transparent: true,
       opacity: 0.07,
     }),
@@ -155,16 +180,45 @@ export function createDriveScene(
   const lampCount = Math.ceil(roadLength / LAMP_SPACING) * 2;
   const lampCore = new THREE.InstancedMesh(
     new THREE.PlaneGeometry(0.12, 5),
-    glowMaterial({ map: lampTexture, color: COLORS.warm }),
+    glowMaterial({ map: lampTexture, color: lampColor }),
     lampCount,
   );
   for (let i = 0; i < lampCount; i++) {
-    const side = i % 2 === 0 ? -1 : 1;
+    const direction = i % 2 === 0 ? -1 : 1;
     const z = 6 - Math.floor(i / 2) * LAMP_SPACING;
-    matrix.makeTranslation(side * (ROAD_HALF_WIDTH + 2), 2.5, z);
+    matrix.makeTranslation(direction * (ROAD_HALF_WIDTH + 2), 2.5, z);
     lampCore.setMatrixAt(i, matrix);
   }
   scene.add(lampCore);
+
+  // --- Fork: a blue side road bending off to the right ----------------------
+  const forkZ = forkStop === undefined ? null : -forkStop * SEGMENT - 16;
+  if (forkZ !== null) {
+    const branch = new THREE.Group();
+    branch.position.set(ROAD_HALF_WIDTH, 0, forkZ);
+    branch.rotation.y = -BRANCH_ANGLE;
+    scene.add(branch);
+
+    const branchLength = 300;
+    const branchRoad = new THREE.Mesh(
+      new THREE.PlaneGeometry(4, branchLength),
+      new THREE.MeshBasicMaterial({ color: COLORS.road }),
+    );
+    branchRoad.rotation.x = -Math.PI / 2;
+    branchRoad.position.set(2, 0.005, -branchLength / 2);
+    branch.add(branchRoad);
+
+    const branchEdgeGeometry = new THREE.PlaneGeometry(0.07, branchLength);
+    const branchEdgeMaterial = new THREE.MeshBasicMaterial({
+      color: COLORS.blue,
+    });
+    for (const x of [0, 4]) {
+      const edge = new THREE.Mesh(branchEdgeGeometry, branchEdgeMaterial);
+      edge.rotation.x = -Math.PI / 2;
+      edge.position.set(x, 0.015, -branchLength / 2);
+      branch.add(edge);
+    }
+  }
 
   // --- Horizon: travels with the camera so it never gets closer -------------
   const horizon = new THREE.Group();
@@ -273,6 +327,8 @@ export function createDriveScene(
 
   // --- Input: scroll progress and a little pointer parallax -----------------
   let targetZ = 0;
+  let turn: { start: number; from: THREE.Vector3; resolve: () => void } | null =
+    null;
   const pointer = { x: 0, y: 0 };
   const look = { x: 0, y: 0 };
   const onPointerMove = (event: PointerEvent) => {
@@ -294,15 +350,43 @@ export function createDriveScene(
     const time = timer.getElapsed();
     const ease = 1 - Math.exp(-delta * 6);
 
-    camera.position.z += (targetZ - camera.position.z) * ease;
-    camera.position.x = Math.sin(time * 0.35) * 0.12;
-    camera.position.y = 1.4 + Math.sin(time * 0.6) * 0.03;
-
     look.x += (pointer.x - look.x) * ease * 0.5;
     look.y += (pointer.y - look.y) * ease * 0.5;
-    camera.rotation.set(CAMERA_PITCH - look.y * 0.03, -look.x * 0.06, 0);
 
+    if (turn && forkZ !== null) {
+      // Steer onto the side road: yaw right and drive along the branch.
+      const t = Math.min((time - turn.start) / TURN_DURATION, 1);
+      const eased = t * t * (3 - 2 * t);
+      const end = new THREE.Vector3(
+        ROAD_HALF_WIDTH + Math.sin(BRANCH_ANGLE) * 22,
+        1.4,
+        forkZ - Math.cos(BRANCH_ANGLE) * 22,
+      );
+      camera.position.lerpVectors(turn.from, end, eased);
+      camera.rotation.set(CAMERA_PITCH, -BRANCH_ANGLE * eased, 0);
+      if (t >= 1) {
+        turn.resolve();
+        turn = null;
+      }
+    } else {
+      if (side) {
+        targetZ -= SIDE_ROAD_SPEED * delta;
+        // Jump back one loop length; everything repeats, so it's seamless.
+        if (targetZ < -LOOP_LENGTH) {
+          targetZ += LOOP_LENGTH;
+          camera.position.z += LOOP_LENGTH;
+        }
+      }
+      camera.position.z += (targetZ - camera.position.z) * ease;
+      camera.position.x = Math.sin(time * 0.35) * 0.12;
+      camera.position.y = 1.4 + Math.sin(time * 0.6) * 0.03;
+      camera.rotation.set(CAMERA_PITCH - look.y * 0.03, -look.x * 0.06, 0);
+    }
+
+    // The horizon follows the camera (also when it turns) so it never ends.
+    horizon.position.x = camera.position.x;
     horizon.position.z = camera.position.z;
+    horizon.rotation.y = camera.rotation.y;
     city.position.z = -camera.position.z * 0.05;
 
     // A few city lights flicker each frame.
@@ -318,7 +402,17 @@ export function createDriveScene(
 
   return {
     setProgress(progress) {
-      targetZ = -progress * SEGMENT;
+      if (!side) targetZ = -progress * SEGMENT;
+    },
+    turn() {
+      if (forkZ === null) return Promise.resolve();
+      return new Promise((resolve) => {
+        turn = {
+          start: timer.getElapsed(),
+          from: camera.position.clone(),
+          resolve,
+        };
+      });
     },
     dispose() {
       cancelAnimationFrame(frame);

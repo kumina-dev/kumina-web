@@ -80,6 +80,13 @@
   visibility: hidden;
 }
 
+/* While turning onto the side road everything but the scene fades away. */
+:global(html[data-turning]) .stage > :not(.scene) {
+  opacity: 0 !important;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
 :global(html[data-motion="ok"]) .route {
   position: absolute;
   right: var(--gutter);

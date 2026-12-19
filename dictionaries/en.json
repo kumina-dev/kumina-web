@@ -19,6 +19,7 @@
       "alku": "Start",
       "projektit": "Projects",
       "minusta": "About",
+      "palvelut": "Side road",
       "yhteys": "Contact"
     }
   },
@@ -47,8 +48,20 @@
     "heading": "About me",
     "skillsHeading": "Tools and languages"
   },
+  "fork": {
+    "eyebrow": "Junction",
+    "heading": "Side road: Kumina",
+    "text": "I also build websites, handle maintenance and make small apps for businesses on weekends.",
+    "turn": "Take the side road"
+  },
   "services": {
+    "meta": {
+      "title": "Kumina — websites and apps for small businesses",
+      "description": "Ville Syrjälä, Tampere, Finland. Websites, maintenance, and small apps and automations for businesses."
+    },
+    "eyebrow": "Side road · Kumina",
     "heading": "Services for businesses",
+    "lead": "Websites, maintenance and small apps for small businesses. I do this on weekends under the name Kumina.",
     "items": [
       {
         "title": "Websites",
@@ -67,7 +80,9 @@
       }
     ],
     "ctaText": "Tell me what you need, and I'll send you a quote.",
-    "ctaButton": "Ask for a quote"
+    "ctaButton": "Ask for a quote",
+    "emailSubject": "Quote request from villesyrjala.com",
+    "back": "Back to the main road"
   },
   "contact": {
     "eyebrow": "Arrived",

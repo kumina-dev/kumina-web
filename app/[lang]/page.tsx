@@ -6,10 +6,12 @@ import {
   type DriveGroup,
   type DriveStop,
 } from "@/components/Drive/Drive";
+import { ForkStop } from "@/components/ForkStop/ForkStop";
 import { Hero } from "@/components/Hero/Hero";
 import { ProjectStop } from "@/components/ProjectStop/ProjectStop";
 import { getAbout, getContact, getProjects } from "@/lib/content";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { servicesPath } from "@/lib/routes";
 import styles from "./page.module.css";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -32,11 +34,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       group: "projektit",
     })),
     { id: "minusta", group: "minusta" },
+    { id: "risteys", group: "palvelut", fork: true },
     { id: "yhteys", group: "yhteys" },
   ];
 
   const groups: DriveGroup[] = (
-    ["alku", "projektit", "minusta", "yhteys"] as const
+    ["alku", "projektit", "minusta", "palvelut", "yhteys"] as const
   ).map((id) => ({ id, label: dict.drive.stops[id] }));
 
   return (
@@ -65,6 +68,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           />
         ))}
         <About dict={dict.about} about={about} />
+        <ForkStop dict={dict.fork} href={servicesPath(lang)} />
         <Contact dict={dict.contact} contact={contact} />
       </Drive>
     </main>
