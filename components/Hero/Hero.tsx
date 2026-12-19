@@ -4,16 +4,17 @@ import styles from "./Hero.module.css";
 
 type HeroProps = {
   dict: Dictionary["hero"];
+  lead: string;
 };
 
-export function Hero({ dict }: HeroProps) {
+export function Hero({ dict, lead }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <p className={styles.eyebrow}>{dict.eyebrow}</p>
       <h1 id="hero-title" className={styles.title}>
         {dict.title}
       </h1>
-      <p className={styles.lead}>{dict.lead}</p>
+      <p className={styles.lead}>{lead}</p>
       <div className={styles.actions}>
         <ButtonLink href="#yhteys">{dict.contact}</ButtonLink>
       </div>

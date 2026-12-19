@@ -1,0 +1,17 @@
+{
+  "order": 4,
+  "status": "done",
+  "stack": ["TypeScript", "Cloudflare Workers AI", "MCP"],
+  "links": {
+    "repo": "https://github.com/kumina-dev/cf-image-mcp"
+  },
+  "image": null,
+  "fi": {
+    "name": "cf-image-mcp",
+    "summary": "MCP-palvelin, jolla Claude Code generoi kuvia ilmaiseksi Cloudflare Workers AI:n kautta."
+  },
+  "en": {
+    "name": "cf-image-mcp",
+    "summary": "An MCP server that lets Claude Code generate images for free through Cloudflare Workers AI."
+  }
+}

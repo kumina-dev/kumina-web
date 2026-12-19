@@ -14,15 +14,26 @@
   "hero": {
     "eyebrow": "Tampere",
     "title": "Hei, olen Ville Syrjälä.",
-    "lead": "Rakennan omia ohjelmia ja verkkosivuja, omasta selaimesta Windows-shelliin. Aloitan tietojenkäsittelyn opinnot tammikuussa ja haen IT-tuen tai kehityksen töitä opintojen rinnalle.",
     "contact": "Ota yhteyttä"
   },
-  "featured": {
-    "heading": "Mitä rakennan",
-    "status": "Työn alla",
-    "title": "Oma musiikkipalvelu",
-    "description": "Selaimessa toimiva musiikkisovellus omalle musiikkikirjastolle: soitin, jono sekä artistien ja albumien selaus. Taustapalvelimena on Navidrome, ja sovellus on rakennettu niin, että sen voi myöhemmin vaihtaa omaan.",
-    "githubLink": "Muut projektini GitHubissa"
+  "projects": {
+    "heading": "Projektit",
+    "status": {
+      "active": "Työn alla",
+      "paused": "Tauolla",
+      "done": "Valmis"
+    },
+    "links": {
+      "repo": "Koodi",
+      "live": "Avaa",
+      "download": "Lataa"
+    },
+    "stackLabel": "Teknologiat",
+    "githubLink": "Kaikki projektit GitHubissa"
+  },
+  "about": {
+    "heading": "Minusta",
+    "skillsHeading": "Työkalut ja kielet"
   },
   "services": {
     "heading": "Palvelut yrityksille",

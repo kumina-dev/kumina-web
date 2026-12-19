@@ -9,10 +9,23 @@
   font-weight: var(--weight-medium);
 }
 
-.card {
+.grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: var(--space-4);
-  max-width: var(--text-width);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+}
+
+.article {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   padding: var(--space-6);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -27,16 +40,24 @@
   gap: var(--space-3);
 }
 
+.top h3 {
+  font-size: var(--text-lg);
+}
+
 .status {
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
-  color: var(--color-accent);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   white-space: nowrap;
 }
 
-.description {
+.status[data-status="active"] {
+  color: var(--color-accent);
+}
+
+.summary {
   color: var(--color-text-muted);
 }
 
@@ -55,12 +76,18 @@
   border-radius: var(--radius-sm);
 }
 
-.githubLink {
-  justify-self: start;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+  font-size: var(--text-sm);
 }
 
-@media (min-width: 48rem) {
-  .card {
-    padding: var(--space-8);
-  }
+.links:empty {
+  display: none;
+}
+
+.githubLink {
+  justify-self: start;
 }

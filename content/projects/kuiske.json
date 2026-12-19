@@ -1,0 +1,17 @@
+{
+  "order": 5,
+  "status": "active",
+  "stack": ["Elixir", "Nuxt", "PostgreSQL"],
+  "links": {
+    "live": "https://kuiske.me"
+  },
+  "image": null,
+  "fi": {
+    "name": "Kuiske",
+    "summary": "Kutsupohjainen viestisovellus yksityisviesteille ja ryhmille. Pyörii omalla koneella Cloudflare Tunnelin kautta."
+  },
+  "en": {
+    "name": "Kuiske",
+    "summary": "An invite-only messaging app for direct messages and groups, self-hosted on my own machine through Cloudflare Tunnel."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "order": 1,
+  "status": "active",
+  "stack": ["Rust", "Chromium", "Preact"],
+  "links": {
+    "repo": "https://github.com/kumina-dev/browser",
+    "download": "https://github.com/kumina-dev/browser-releases/releases"
+  },
+  "image": null,
+  "fi": {
+    "name": "Oma selain",
+    "summary": "Kevyt Chromium-pohjainen selain omalla käyttöliittymällä: välilehdet kehyksettömässä yläpalkissa, mainosesto ja automaattiset päivitykset."
+  },
+  "en": {
+    "name": "My own browser",
+    "summary": "A lightweight Chromium-based browser with my own UI: tabs in a frameless title bar, ad blocking and automatic updates."
+  }
+}

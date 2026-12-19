@@ -14,15 +14,26 @@
   "hero": {
     "eyebrow": "Tampere, Finland",
     "title": "Hi, I'm Ville Syrjälä.",
-    "lead": "I build my own software and websites, from my own web browser to a custom Windows shell. I start my IT studies in January and I'm looking for IT support or development work alongside them.",
     "contact": "Get in touch"
   },
-  "featured": {
-    "heading": "What I'm building",
-    "status": "In progress",
-    "title": "My own music streaming service",
-    "description": "A browser-based music app for my own music library: player, queue, and browsing by artist and album. It runs on Navidrome as the backend, built so that it can later be swapped for my own.",
-    "githubLink": "My other projects on GitHub"
+  "projects": {
+    "heading": "Projects",
+    "status": {
+      "active": "In progress",
+      "paused": "Paused",
+      "done": "Done"
+    },
+    "links": {
+      "repo": "Code",
+      "live": "Open",
+      "download": "Download"
+    },
+    "stackLabel": "Tech",
+    "githubLink": "All projects on GitHub"
+  },
+  "about": {
+    "heading": "About me",
+    "skillsHeading": "Tools and languages"
   },
   "services": {
     "heading": "Services for businesses",

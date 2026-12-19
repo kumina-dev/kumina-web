@@ -1,0 +1,15 @@
+{
+  "order": 6,
+  "status": "paused",
+  "stack": ["C#"],
+  "links": {},
+  "image": null,
+  "fi": {
+    "name": "Rentwire",
+    "summary": "Rauhallinen isometrinen vuokranantajasimulaattori kaupunkikorttelissa. Ilmainen playtest itch.iossa."
+  },
+  "en": {
+    "name": "Rentwire",
+    "summary": "A cozy isometric landlord sim set on a city block. Free playtest on itch.io."
+  }
+}

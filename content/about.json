@@ -1,0 +1,29 @@
+{
+  "skills": [
+    "Windows",
+    "Linux (Arch, Debian)",
+    "Java",
+    "Python",
+    "TypeScript",
+    "React / Next.js",
+    "Vue / Nuxt",
+    "Rust",
+    "Elixir"
+  ],
+  "fi": {
+    "lead": "Rakennan omia ohjelmia ja verkkosivuja, omasta selaimesta Windows-shelliin. Aloitan tietojenkäsittelyn opinnot tammikuussa ja haen IT-tuen tai kehityksen töitä opintojen rinnalle.",
+    "paragraphs": [
+      "Seurasin pienenä vierestä, kun isä korjasi ja kasasi tietokoneita, ja sain häneltä ensimmäisen oman koneeni. Siitä se lähti.",
+      "Rakennan omia työkaluja, koska haluan ymmärtää, miten asiat toimivat sisältä päin.",
+      "Tietojenkäsittelyn tradenomiopinnot Lapin AMK:ssa alkavat tammikuussa 2027."
+    ]
+  },
+  "en": {
+    "lead": "I build my own software and websites, from my own web browser to a custom Windows shell. I start my IT studies in January and I'm looking for IT support or development work alongside them.",
+    "paragraphs": [
+      "As a kid I watched my dad repair and build computers, and he got me my first one. That's where it started.",
+      "I build my own tools because I want to understand how things work from the inside.",
+      "My Business Information Technology studies at Lapland University of Applied Sciences start in January 2027."
+    ]
+  }
+}

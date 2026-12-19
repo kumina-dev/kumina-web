@@ -1,0 +1,17 @@
+{
+  "order": 2,
+  "status": "active",
+  "stack": ["Rust", "Windows"],
+  "links": {
+    "repo": "https://github.com/kumina-dev/kumishell"
+  },
+  "image": null,
+  "fi": {
+    "name": "kumishell",
+    "summary": "Oma dock ja yläpalkki Windows 11:lle, rakennettu alusta asti ilman valmiita kustomointityökaluja."
+  },
+  "en": {
+    "name": "kumishell",
+    "summary": "My own dock and top bar for Windows 11, built from scratch without off-the-shelf customization tools."
+  }
+}

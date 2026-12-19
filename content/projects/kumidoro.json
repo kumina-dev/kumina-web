@@ -1,0 +1,17 @@
+{
+  "order": 3,
+  "status": "done",
+  "stack": ["Rust", "MCP"],
+  "links": {
+    "repo": "https://github.com/kumina-dev/kumishell"
+  },
+  "image": null,
+  "fi": {
+    "name": "Kumidoro",
+    "summary": "Taustalla pyörivä pomodoro-ajastin kumishellissä. Claude Code ohjaa sitä MCP:n kautta."
+  },
+  "en": {
+    "name": "Kumidoro",
+    "summary": "A pomodoro timer running quietly inside kumishell, controlled by Claude Code over MCP."
+  }
+}

@@ -1,0 +1,43 @@
+.section {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.heading {
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--text-width);
+  font-size: var(--text-lg);
+}
+
+.skills {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skillsHeading {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.list li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}

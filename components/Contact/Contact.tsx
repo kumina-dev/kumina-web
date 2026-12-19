@@ -1,14 +1,14 @@
+import type { Contact as ContactInfo } from "@/lib/content/schema";
 import type { Dictionary } from "@/lib/i18n";
 import styles from "./Contact.module.css";
 
 type ContactProps = {
   dict: Dictionary["contact"];
+  contact: ContactInfo;
 };
 
-const email = "kumina.machine797@passinbox.com";
-const github = "https://github.com/kumina-dev";
-
-export function Contact({ dict }: ContactProps) {
+export function Contact({ dict, contact }: ContactProps) {
+  const { email, github } = contact;
   const mailto = `mailto:${email}?subject=${encodeURIComponent(dict.emailSubject)}`;
 
   return (
