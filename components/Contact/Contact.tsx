@@ -8,7 +8,7 @@ type ContactProps = {
 };
 
 export function Contact({ dict, contact }: ContactProps) {
-  const { email, github } = contact;
+  const { email, github, linkedin } = contact;
   const mailto = `mailto:${email}?subject=${encodeURIComponent(dict.emailSubject)}`;
 
   return (
@@ -37,6 +37,16 @@ export function Contact({ dict, contact }: ContactProps) {
             </a>
           </dd>
         </div>
+        {linkedin && (
+          <div className={styles.row}>
+            <dt>LinkedIn</dt>
+            <dd>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                ville-syrjala <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        )}
       </dl>
     </section>
   );

@@ -2,7 +2,9 @@
   "order": 6,
   "status": "paused",
   "stack": ["C#"],
-  "links": {},
+  "links": {
+    "live": "https://kumina-dev.itch.io/rentwire"
+  },
   "image": null,
   "fi": {
     "name": "Rentwire",
