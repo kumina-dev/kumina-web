@@ -10,8 +10,12 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import dynamic from "next/dynamic";
 import { setDriveProgress } from "@/lib/drive/progress";
 import styles from "./Drive.module.css";
+
+// three.js is loaded only in drive mode, never on the server.
+const DriveScene = dynamic(() => import("./DriveScene"), { ssr: false });
 
 export type DriveStop = {
   id: string;
@@ -178,7 +182,9 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
         style={{ "--stops": stops.length } as CSSProperties}
       >
         <div className={styles.stage}>
-          <div className={styles.scene} aria-hidden="true" />
+          <div className={styles.scene} aria-hidden="true">
+            {driving && <DriveScene stopCount={stops.length} />}
+          </div>
 
           {Children.toArray(children).map((child, index) => (
             <div

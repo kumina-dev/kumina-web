@@ -44,6 +44,24 @@
   );
 }
 
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: sceneIn 1.2s ease-out;
+}
+
+@keyframes sceneIn {
+  from {
+    opacity: 0;
+  }
+}
+
 :global(html[data-motion="ok"]) .stop {
   position: absolute;
   inset: 0;
