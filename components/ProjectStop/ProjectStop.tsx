@@ -25,6 +25,10 @@ export function ProjectStop({
 
   return (
     <section id={id} className={styles.section} aria-labelledby={headingId}>
+      <span className={styles.number} aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
       <p className={styles.eyebrow}>
         {dict.heading}
         <span className={styles.counter}>

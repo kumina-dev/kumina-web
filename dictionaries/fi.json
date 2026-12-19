@@ -25,7 +25,8 @@
   "hero": {
     "eyebrow": "Tampere",
     "title": "Hei, olen Ville Syrjälä.",
-    "contact": "Ota yhteyttä"
+    "contact": "Ota yhteyttä",
+    "projects": "Katso projektit"
   },
   "projects": {
     "heading": "Projektit",
@@ -69,6 +70,7 @@
     "ctaButton": "Pyydä tarjous"
   },
   "contact": {
+    "eyebrow": "Perillä",
     "heading": "Ota yhteyttä",
     "text": "Laita viestiä, vastaan 1–2 päivän sisällä.",
     "emailLabel": "Sähköposti",

@@ -25,7 +25,8 @@
   "hero": {
     "eyebrow": "Tampere, Finland",
     "title": "Hi, I'm Ville Syrjälä.",
-    "contact": "Get in touch"
+    "contact": "Get in touch",
+    "projects": "See my projects"
   },
   "projects": {
     "heading": "Projects",
@@ -69,6 +70,7 @@
     "ctaButton": "Ask for a quote"
   },
   "contact": {
+    "eyebrow": "Arrived",
     "heading": "Get in touch",
     "text": "Send me a message, I'll reply within 1–2 days.",
     "emailLabel": "Email",

@@ -18,19 +18,21 @@ export function About({ dict, about }: AboutProps) {
         {dict.heading}
       </h2>
 
-      <div className={styles.text}>
-        {about.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-
-      <div className={styles.skills}>
-        <h3 className={styles.skillsHeading}>{dict.skillsHeading}</h3>
-        <ul className={styles.list}>
-          {about.skills.map((skill) => (
-            <li key={skill}>{skill}</li>
+      <div className={styles.card}>
+        <div className={styles.text}>
+          {about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
-        </ul>
+        </div>
+
+        <div className={styles.skills}>
+          <h3 className={styles.skillsHeading}>{dict.skillsHeading}</h3>
+          <ul className={styles.list}>
+            {about.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ import styles from "./page.module.css";
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  
+
   const [dict, projects, about, contact] = await Promise.all([
     getDictionary(lang),
     getProjects(lang),
@@ -47,7 +47,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         labels={dict.drive}
         locale={lang}
       >
-        <Hero dict={dict.hero} lead={about.lead} />
+        <Hero
+          dict={dict.hero}
+          lead={about.lead}
+          locale={lang}
+          projectsHref={`#${projectId(projects[0].slug)}`}
+        />
         {projects.map((project, index) => (
           <ProjectStop
             key={project.slug}

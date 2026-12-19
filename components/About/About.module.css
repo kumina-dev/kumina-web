@@ -1,30 +1,62 @@
 .section {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 56rem;
 }
 
 .heading {
-  font-size: var(--text-xl);
-  color: var(--color-text-muted);
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px var(--color-bg);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-6);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-accent) 7%, transparent),
+      transparent 40%
+    ),
+    color-mix(in srgb, var(--color-surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  border-radius: var(--radius-md);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(12px);
 }
 
 .text {
   display: grid;
   gap: var(--space-4);
-  max-width: var(--text-width);
   font-size: var(--text-lg);
+}
+
+.text p:first-child {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
 }
 
 .skills {
   display: grid;
+  align-content: start;
   gap: var(--space-3);
 }
 
 .skillsHeading {
-  font-size: var(--text-base);
   color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .list {
@@ -40,4 +72,12 @@
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    grid-template-columns: 3fr 2fr;
+    padding: var(--space-8);
+  }
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header/Header";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
@@ -9,6 +9,11 @@ import "../globals.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
 });
 
 export const dynamicParams = false;
@@ -70,7 +75,11 @@ export default async function RootLayout({
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} className={geist.variable} suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={`${geist.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>

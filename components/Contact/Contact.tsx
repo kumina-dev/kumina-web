@@ -17,7 +17,10 @@ export function Contact({ dict, contact }: ContactProps) {
       className={styles.section}
       aria-labelledby="contact-heading"
     >
-      <h2 id="contact-heading">{dict.heading}</h2>
+      <p className={styles.eyebrow}>{dict.eyebrow}</p>
+      <h2 id="contact-heading" className={styles.heading}>
+        {dict.heading}
+      </h2>
       <p className={styles.text}>{dict.text}</p>
 
       <dl className={styles.list}>

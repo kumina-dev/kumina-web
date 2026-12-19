@@ -1,36 +1,65 @@
 .hero {
   display: grid;
+  justify-items: center;
   gap: var(--space-6);
+  max-width: 46rem;
   padding-block: var(--space-12) var(--space-8);
+  text-align: center;
+  text-shadow: 0 2px 24px var(--color-bg);
 }
 
 .eyebrow {
+  display: flex;
+  gap: var(--space-3);
   color: var(--color-accent);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
+.clock:not(:empty)::before {
+  content: "· ";
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
 .title {
-  max-width: 18ch;
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-shadow:
+    0 0 40px color-mix(in srgb, var(--color-accent) 25%, transparent),
+    0 2px 24px var(--color-bg);
 }
 
 .lead {
-  max-width: var(--text-width);
-  color: var(--color-text-muted);
+  max-width: 36rem;
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
   font-size: var(--text-lg);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
   margin-top: var(--space-2);
+}
+
+.actions a {
+  text-shadow: none;
 }
 
 @media (min-width: 48rem) {
   .hero {
     padding-block: var(--space-24) var(--space-12);
   }
+}
+
+:global(html[data-motion="ok"]) .hero {
+  padding-block: 0;
 }

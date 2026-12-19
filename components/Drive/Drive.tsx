@@ -38,9 +38,28 @@ type DriveProps = {
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
 
-// d = how many stops away this stop is: positive = still ahead, negative = passed
-function opacityFor(d: number) {
-  return d >= 0 ? clamp(1 - (d - 0.1) * 1.8) : clamp(1 + d * 2.5);
+/**
+ * How a stop looks when it is d stops away: positive d = still ahead, so it
+ * waits small and blurred down by the horizon; negative d = already passed,
+ * so it grows and rushes past the camera.
+ */
+function stopStyle(d: number) {
+  if (d >= 0) {
+    const ahead = Math.min(d, 1.2);
+    return {
+      opacity: clamp(1 - (d - 0.1) * 1.8),
+      scale: 1 - ahead * 0.55,
+      y: ahead * 24,
+      blur: ahead * 10,
+    };
+  }
+  const passed = -d;
+  return {
+    opacity: clamp(1 - passed * 2.5),
+    scale: 1 + passed * 0.6,
+    y: -passed * 10,
+    blur: passed * 6,
+  };
 }
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -100,8 +119,9 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
       elements.forEach((element) => {
         if (!element) return;
         element.inert = false;
-        element.style.removeProperty("--d");
-        element.style.removeProperty("--o");
+        element.style.removeProperty("opacity");
+        element.style.removeProperty("transform");
+        element.style.removeProperty("filter");
       });
       return;
     }
@@ -120,13 +140,20 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
         stops.length - 1,
       );
       setDriveProgress(progress);
+      track.style.setProperty(
+        "--route",
+        String(stops.length > 1 ? progress / (stops.length - 1) : 0),
+      );
 
       elements.forEach((element, index) => {
         if (!element) return;
         const d = index - progress;
-        element.style.setProperty("--d", d.toFixed(3));
-        element.style.setProperty("--o", opacityFor(d).toFixed(3));
         element.inert = Math.abs(d) > 0.5;
+        if (Math.abs(d) > 1.3) return;
+        const { opacity, scale, y, blur } = stopStyle(d);
+        element.style.opacity = opacity.toFixed(3);
+        element.style.transform = `translate3d(0, ${y.toFixed(2)}svh, 0) scale(${scale.toFixed(3)})`;
+        element.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : "none";
       });
 
       setActiveGroup(stops[Math.round(progress)].group);
