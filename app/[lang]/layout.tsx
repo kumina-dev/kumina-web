@@ -13,6 +13,9 @@ const geist = Geist({
 
 export const dynamicParams = false;
 
+// Runs before the first paint so drive mode doesn't flash the plain layout.
+const motionScript = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.motion="ok"}catch(e){}`;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -65,9 +68,12 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  
+
   return (
-    <html lang={lang} className={geist.variable}>
+    <html lang={lang} className={geist.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+      </head>
       <body>
         <Header lang={lang} dict={dict} />
         {children}

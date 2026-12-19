@@ -1,0 +1,140 @@
+/* Without drive mode (reduced motion, no JavaScript) the stops are an
+   ordinary page, one after another. */
+
+.stop {
+  padding: var(--space-16) var(--gutter);
+}
+
+.stop > * {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.scene,
+.route,
+.km,
+.hint {
+  display: none;
+}
+
+/* ==========================================================================
+   Drive mode: the track is as tall as all stops together, the stage stays
+   pinned to the screen and the stops fade in and out on top of each other.
+   ========================================================================== */
+
+:global(html[data-motion="ok"]) .track {
+  height: calc(var(--stops) * 100svh);
+}
+
+:global(html[data-motion="ok"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+:global(html[data-motion="ok"]) .scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 60% at 50% 55%,
+    color-mix(in srgb, var(--color-accent) 18%, transparent),
+    transparent 70%
+  );
+}
+
+:global(html[data-motion="ok"]) .stop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  padding: var(--space-24) var(--gutter) var(--space-16);
+  overflow-y: auto;
+  opacity: var(--o, 0);
+  transform: translateY(calc(var(--d, 0) * 12svh))
+    scale(calc(1 - var(--d, 0) * 0.08));
+  will-change: opacity, transform;
+}
+
+:global(html[data-motion="ok"]) .stop[inert] {
+  visibility: hidden;
+}
+
+:global(html[data-motion="ok"]) .route {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.routeStop {
+  min-height: 2.75rem;
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.routeStop:hover {
+  color: var(--color-text);
+}
+
+.routeStop[aria-current="step"] {
+  color: var(--color-accent);
+}
+
+:global(html[data-motion="ok"]) .km {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--space-6);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.kmValue {
+  color: var(--color-accent);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+:global(html[data-motion="ok"]) .hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-6);
+  display: block;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+
+@media (max-width: 47.99rem) {
+  :global(html[data-motion="ok"]) .route {
+    top: auto;
+    bottom: var(--space-12);
+    left: var(--gutter);
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  :global(html[data-motion="ok"]) .hint {
+    display: none;
+  }
+}

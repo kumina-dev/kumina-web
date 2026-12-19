@@ -11,6 +11,17 @@
   "languageSwitcher": {
     "label": "Kieli"
   },
+  "drive": {
+    "nav": "Reitti",
+    "hint": "Skrollaa, niin lähdetään ajelulle",
+    "km": "km ajettu",
+    "stops": {
+      "alku": "Alku",
+      "projektit": "Projektit",
+      "minusta": "Minusta",
+      "yhteys": "Yhteys"
+    }
+  },
   "hero": {
     "eyebrow": "Tampere",
     "title": "Hei, olen Ville Syrjälä.",

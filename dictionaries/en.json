@@ -11,6 +11,17 @@
   "languageSwitcher": {
     "label": "Language"
   },
+  "drive": {
+    "nav": "Route",
+    "hint": "Scroll and let's go for a drive",
+    "km": "km driven",
+    "stops": {
+      "alku": "Start",
+      "projektit": "Projects",
+      "minusta": "About",
+      "yhteys": "Contact"
+    }
+  },
   "hero": {
     "eyebrow": "Tampere, Finland",
     "title": "Hi, I'm Ville Syrjälä.",

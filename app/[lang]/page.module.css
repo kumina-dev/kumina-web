@@ -1,7 +1,7 @@
 .main {
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding: 0 var(--gutter) var(--space-24);
-  display: grid;
-  gap: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+:global(html[data-motion="ok"]) .main {
+  padding-bottom: 0;
 }

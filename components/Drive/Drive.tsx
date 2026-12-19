@@ -1,0 +1,176 @@
+"use client";
+
+import {
+  Children,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { setDriveProgress } from "@/lib/drive/progress";
+import styles from "./Drive.module.css";
+
+export type DriveStop = {
+  id: string;
+  group: string;
+};
+
+export type DriveGroup = {
+  id: string;
+  label: string;
+};
+
+type DriveProps = {
+  stops: DriveStop[];
+  groups: DriveGroup[];
+  labels: { nav: string; hint: string; km: string };
+  locale: string;
+  children: ReactNode;
+};
+
+const clamp = (value: number, min = 0, max = 1) =>
+  Math.min(max, Math.max(min, value));
+
+// d = how many stops away this stop is: positive = still ahead, negative = passed
+function opacityFor(d: number) {
+  return d >= 0 ? clamp(1 - (d - 0.1) * 1.8) : clamp(1 + d * 2.5);
+}
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
+export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const kmRef = useRef<HTMLSpanElement>(null);
+  const hintRef = useRef<HTMLParagraphElement>(null);
+  const [driving, setDriving] = useState(false);
+  const [activeGroup, setActiveGroup] = useState(stops[0]?.group);
+
+  const indexFor = useCallback(
+    (hash: string) => {
+      const exact = stops.findIndex((stop) => stop.id === hash);
+      return exact >= 0
+        ? exact
+        : stops.findIndex((stop) => stop.group === hash);
+    },
+    [stops],
+  );
+
+  const scrollToStop = useCallback(
+    (index: number, behavior: ScrollBehavior = "smooth") => {
+      const track = trackRef.current;
+      if (!track) return;
+      if (!driving) {
+        document.getElementById(stops[index].id)?.scrollIntoView({ behavior });
+        return;
+      }
+      const top =
+        window.scrollY +
+        track.getBoundingClientRect().top +
+        index * window.innerHeight;
+      window.scrollTo({ top, behavior });
+    },
+    [driving, stops],
+  );
+
+  // Drive mode is on only when the visitor hasn't asked for reduced motion.
+  useEffect(() => {
+    const query = window.matchMedia(motionQuery);
+    const apply = () => {
+      const on = !query.matches;
+      document.documentElement.dataset.motion = on ? "ok" : "reduce";
+      setDriving(on);
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const elements = stopRefs.current;
+
+    if (!driving) {
+      elements.forEach((element) => {
+        if (!element) return;
+        element.inert = false;
+        element.style.removeProperty("--d");
+        element.style.removeProperty("--o");
+      });
+      return;
+    }
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const track = trackRef.current;
+      if (!track) return;
+
+      const viewport = window.innerHeight;
+      const progress = clamp(
+        -track.getBoundingClientRect().top / viewport,
+        0,
+        stops.length - 1,
+      );
+      setDriveProgress(progress);
+
+      elements.forEach((element, index) => {
+        if (!element) return;
+        const d = index - progress;
+        element.style.setProperty("--d", d.toFixed(3));
+        element.style.setProperty("--o", opacityFor(d).toFixed(3));
+        element.inert = Math.abs(d) > 0.5;
+      });
+
+      setActiveGroup(stops[Math.round(progress)].group);
+
+      if (kmRef.current) {
+        kmRef.current.textContent = (progress * 1.4).toLocaleString(locale, {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        });
+      }
+      if (hintRef.current) {
+        hintRef.current.style.opacity = String(clamp(1 - progress * 3));
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [driving, locale, stops]);
+
+  // Opening the page with #projektit etc. jumps straight to that stop.
+  useEffect(() => {
+    if (!driving) return;
+    const index = indexFor(window.location.hash.slice(1));
+    if (index > 0) scrollToStop(index, "instant");
+  }, [driving, indexFor, scrollToStop]);
+
+  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+    const link = (event.target as Element).closest('a[href^="#"]');
+    if (!link || !driving) return;
+    const hash = link.getAttribute("href")!.slice(1);
+    const index = indexFor(hash);
+    if (index < 0) return;
+    event.preventDefault();
+    history.replaceState(null, "", `#${hash}`);
+    scrollToStop(index);
+  };
+
+  return (
+    <div></div>
+  );
+}
