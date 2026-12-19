@@ -171,6 +171,53 @@ export function Drive({ stops, groups, labels, locale, children }: DriveProps) {
   };
 
   return (
-    <div></div>
+    <div className={styles.drive} onClick={handleClick}>
+      <div
+        ref={trackRef}
+        className={styles.track}
+        style={{ "--stops": stops.length } as CSSProperties}
+      >
+        <div className={styles.stage}>
+          <div className={styles.scene} aria-hidden="true" />
+
+          {Children.toArray(children).map((child, index) => (
+            <div
+              key={stops[index].id}
+              ref={(element) => {
+                stopRefs.current[index] = element;
+              }}
+              className={styles.stop}
+            >
+              {child}
+            </div>
+          ))}
+
+          <nav aria-label={labels.nav} className={styles.route}>
+            {groups.map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                className={styles.routeStop}
+                aria-current={group.id === activeGroup ? "step" : undefined}
+                onClick={() => scrollToStop(indexFor(group.id))}
+              >
+                {group.label}
+              </button>
+            ))}
+          </nav>
+
+          <p className={styles.km} aria-hidden="true">
+            <span ref={kmRef} className={styles.kmValue}>
+              0
+            </span>
+            {labels.km}
+          </p>
+
+          <p ref={hintRef} className={styles.hint} aria-hidden="true">
+            {labels.hint} ↓
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
